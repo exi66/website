@@ -22,8 +22,9 @@ plus `pnpm audit`). `typecheck` runs `next typegen` first (`next-env.d.ts` and r
   `src/components/`.
 - **Theme comes from the starter** (`@exi/theme`). Never edit the theme part of `src/app/globals.css` (everything above
   the "website: project styles" comment); change it in the starter and reinstall with
-  `pnpm dlx shadcn@latest add @exi/theme --overwrite`. Project CSS goes below that comment. The file is not formatted
-  by prettier on purpose. `@source "../../contents"` makes Tailwind scan the MDX content for classes.
+  `pnpm dlx shadcn@latest add @exi/theme --overwrite`. The theme is the full palette (colours, radius,
+  focus ring, font) and needs no preset applied first; the preset only sets component style. Project CSS goes below that
+  comment. The file is not formatted by prettier on purpose. `@source "../../contents"` makes Tailwind scan the MDX content for classes.
 - **Theme switching** uses `next-themes` (the starter's `ThemeProvider` reads localStorage during render, which breaks
   SSR). It stores the same shared `theme` key with `light | dark | system` and sets the class on `<html>`.
 - **i18n differs from the starter on purpose.** Locale is a URL segment (`/ru/...`, `/en/...`; `src/proxy.ts`
