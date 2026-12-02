@@ -3,7 +3,7 @@ title: bdo-sieges
 description: An interactive map for planning sieges in Black Desert Online.
 ---
 
-**Stack:** TypeScript, React, Next.js (static export), Leaflet, shadcn/ui
+<Stack label="Stack" items="TypeScript, React 19, Leaflet, zod, shadcn/ui, Tailwind 4, Vite" />
 
 **Links:** [source](https://github.com/exi66/bdo-sieges) · [demo](https://exi66.github.io/bdo-sieges/)
 
@@ -13,13 +13,16 @@ Before a siege, a guild has to agree in advance where to place forts and structu
 
 ## Solution
 
-A Leaflet map with real nodes and territories from the game. You can place markers with a color, icon and label, draw shapes, measure distances and view 360° panoramas.
+A Leaflet map with real nodes and territories from the game. You can place markers with a color, icon and label, draw on top of the map and view 360° panoramas.
 
-- **Game coordinates.** Nodes, territories and panoramas are stored in game coordinates and converted to the map's coordinate system; the ruler shows distances in in-game meters.
-- **Sharing a plan as one string.** Markers are compressed with deflate (`CompressionStream`) and encoded as base64url. The new code format is much shorter than the old one, and old codes can still be imported. Markers are validated on import.
+- **Game coordinates.** Nodes, territories and panoramas are stored in game coordinates and converted to the map's coordinate system.
+- **Drawing.** My own toolbar: pencil, highlighter, lines, arrows, shapes, labels and eraser, with undo, redo and hotkeys that also work on a Russian keyboard layout.
+- **Sharing a plan as one string.** Markers and drawings are compressed with deflate (`CompressionStream`) and encoded as base64url. Codes in older formats can still be imported, and the content is validated with a zod schema.
 - **No backend.** State is stored in localStorage, the site is built as static files and published to GitHub Pages.
 - Russian and English UI, light and dark theme.
 
+The project was moved from Next.js to my [template for static projects](https://github.com/exi66/starter): the shared theme, translations, settings, linter and CI come from it, and saved markers are migrated on first launch.
+
 ## Quality
 
-CI checks types and lint, and deployment to GitHub Pages is automatic.
+Markers, drawings, settings and the migration of old data are covered by 22 tests. Lint (oxlint), format and type checks and tests run on every PR, and deployment to GitHub Pages runs on a version tag after CI passes.

@@ -3,7 +3,7 @@ title: shiel-bot
 description: Discord-бот, который присылает уведомления об аукционе и купонах Black Desert Online.
 ---
 
-**Стек:** Node.js, discord.js (Sapphire), Express, SQLite, React, TypeScript, Vite, shadcn/ui
+<Stack label="Стек" items="Node.js, discord.js (Sapphire), Express, SQLite, React 19, TypeScript, Vite, shadcn/ui, Tailwind 4, Vitest" />
 
 **Ссылки:** [исходный код](https://github.com/exi66/shiel-bot) · [веб-интерфейс](https://shiel.bdo.exi.moe/)
 
@@ -19,7 +19,7 @@ description: Discord-бот, который присылает уведомле�
 
 - **bot** — Discord-бот и фоновые задачи опроса
 - **server** — Express API и раздача собранного фронтенда
-- **web** — интерфейс настроек на React
+- **web** — интерфейс настроек на React, переведён на [мой шаблон](https://github.com/exi66/starter): общая тема, переводы, ответы API проверяются схемами zod
 - **shared** — общий конфиг, логгер и доступ к БД
 
 Детали:
@@ -30,4 +30,4 @@ description: Discord-бот, который присылает уведомле�
 
 ## Качество
 
-Парсеры, каталог предметов, валидация и миграции покрыты тестами (`node --test`). В CI запускаются линтер, проверка типов и тесты.
+Парсеры, каталог предметов, валидация, миграции и полнота переводов покрыты 19 тестами на Vitest. В CI на каждый PR: аудит зависимостей, линтер (oxlint), проверка форматирования, типов, тесты и сборка. Деплой через Dokploy при пуше в main.

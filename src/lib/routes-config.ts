@@ -1,6 +1,7 @@
 import {
   BellRing,
   Bot,
+  Box,
   Calculator,
   ChartNoAxesColumnIncreasing,
   Database,
@@ -43,6 +44,7 @@ export const ROUTES: EachRoute[] = [
     noLink: false,
     items: [
       { title: 'modding-platform', href: '/modding-platform', icon: Puzzle },
+      { title: 'mcgl-schematic', href: '/mcgl-schematic', icon: Box },
       { title: 'mcgl-mcp', href: '/mcgl-mcp', icon: Bot },
       { title: 'tcp-rtt', href: '/tcp-rtt', icon: Network },
       { title: 'shiel-bot', href: '/shiel-bot', icon: BellRing },

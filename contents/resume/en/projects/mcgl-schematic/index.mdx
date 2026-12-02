@@ -1,0 +1,29 @@
+---
+title: mcgl-schematic
+description: A 3D viewer and editor for Minecraft Galaxy builds, right in the browser.
+---
+
+<Stack label="Stack" items="TypeScript, React 19, three.js, Vite, shadcn/ui, Tailwind 4, Vitest" />
+
+**Links:** [source](https://github.com/exi66/mcgl-schematic) · [demo](https://exi66.github.io/mcgl-schematic/)
+
+## Problem
+
+Players share builds as `.schematic` files, but the only way to see what's inside was the game itself. Third-party viewers don't know the blocks and models of Minecraft Galaxy. I wanted to open a build by link, study it layer by layer and see right away how many blocks of each kind it takes.
+
+## Solution
+
+A static web app built on three.js: a file is opened from disk or by link and parsed in the browser, with no backend.
+
+- **Rendering as in the game.** Block shapes, face textures, connections and animations are ported from the client code rather than drawn by eye. Of the game's 251 blocks, 225 are rendered fully and 18 more partially.
+- **Format parsing.** My own reader and writer for NBT and `.schematic`.
+- **Viewing.** Orbit, top-down plan and first-person walk modes, slicing along the axes, a ruler and a material list exported to BBCode or Markdown.
+- **Link to a view.** The camera, mode and slice are kept in the page address, and the viewer can be embedded into another page.
+- **Editor.** Selection, copying, rotation, mirroring and undo. After an edit only the affected chunks are rebuilt.
+- **Plugins.** A separate contract and SDK: for example, Mapart turns a picture into a build that looks like that picture on the in-game map.
+
+The foundation comes from my [template for static projects](https://github.com/exi66/starter): the shared theme, translations, settings, linter and CI.
+
+## Quality
+
+115 Vitest tests: the file format, the editor, plugins, link parameters. A separate test keeps the table of supported blocks in sync with the code. Lint (oxlint), format and type checks, tests and the build run on every PR, and deployment to GitHub Pages runs on a version tag after CI passes.

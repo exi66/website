@@ -3,7 +3,7 @@ title: shiel-bot
 description: A Discord bot that sends notifications about the Black Desert Online marketplace and coupons.
 ---
 
-**Stack:** Node.js, discord.js (Sapphire), Express, SQLite, React, TypeScript, Vite, shadcn/ui
+<Stack label="Stack" items="Node.js, discord.js (Sapphire), Express, SQLite, React 19, TypeScript, Vite, shadcn/ui, Tailwind 4, Vitest" />
 
 **Links:** [source](https://github.com/exi66/shiel-bot) · [web UI](https://shiel.bdo.exi.moe/)
 
@@ -19,7 +19,7 @@ The project is a pnpm monorepo with four packages:
 
 - **bot**: the Discord bot and background polling jobs
 - **server**: the Express API that also serves the built frontend
-- **web**: the settings UI in React
+- **web**: the settings UI in React, moved to [my template](https://github.com/exi66/starter): the shared theme, translations, API responses validated with zod schemas
 - **shared**: shared config, logger and database access
 
 Details:
@@ -30,4 +30,4 @@ Details:
 
 ## Quality
 
-Parsers, the item catalog, validation and migrations are covered by tests (`node --test`). CI runs the linter, type checking and tests.
+Parsers, the item catalog, validation, migrations and translation completeness are covered by 19 Vitest tests. CI on every PR: dependency audit, lint (oxlint), format and type checks, tests and build. Deployed by Dokploy on a push to main.
