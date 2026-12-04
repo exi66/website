@@ -2,8 +2,9 @@
 
 Personal portfolio exi.moe: resume (MDX), blog (MDX), contact form. Next.js 16 (App Router) with Tailwind 4 and
 shadcn, brought onto the `github.com/exi66/starter` conventions. Unlike the other starter projects this one is **not
-static**: it needs a server (server action for the contact form), so there is no GitHub Pages deploy. Dokploy builds
-it with Nixpacks (`nixpacks.toml`) on every push to `main`. UI text is Russian + English.
+static**: it needs a server (server action for the contact form), so there is no GitHub Pages deploy. A `v*` tag runs
+`.github/workflows/release.yml`: it builds the `Dockerfile` (Next standalone), pushes the image to GHCR and tells
+Dokploy to deploy it; nothing is built on the server. UI text is Russian + English.
 
 ## Commands
 
@@ -40,4 +41,4 @@ plus `pnpm audit`). `typecheck` runs `next typegen` first (`next-env.d.ts` and r
   remove them and use an older version. `allowBuilds` there is needed for `sharp` (next/image).
 - Dependency updates: Renovate (`renovate.json` extends `github>exi66/starter`).
 - Commit only when asked. CI (`.github/workflows/ci.yml`) runs on pushes/PRs to `main`. Package manager: pnpm 12
-  (pinned in `package.json` and `nixpacks.toml`, keep them equal; Nixpacks installs it with `npm i -g` and calls it by `$(npm prefix -g)/bin/pnpm`: its Corepack cannot unpack pnpm 12 and the npm global bin dir is not on PATH there).
+  (pinned in `package.json`; the `Dockerfile` reads the version from there).

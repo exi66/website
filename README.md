@@ -25,7 +25,15 @@ pnpm typecheck    # tsc
 
 ## Деплой
 
-Сайт собирает Dokploy (Nixpacks) при пуше в `main`. GitHub Actions только проверяет код (`ci.yml`).
+Деплой запускается тегом `v*` (`release.yml`): проверки, сборка Docker-образа в GitHub Actions, публикация в
+`ghcr.io/exi66/website`, затем Dokploy скачивает готовый образ. Пуш в `main` только проверяет код (`ci.yml`).
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Секреты репозитория: `DOKPLOY_URL`, `DOKPLOY_API_KEY`, `DOKPLOY_APP_ID`. `DISCORD_HOOK` задаётся в Dokploy.
 
 ## Контент
 
